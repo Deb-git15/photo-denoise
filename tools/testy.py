@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ git+https://github.com/uniuyuni/nagi_denoise@4f958276ca2c43ba95f87b4b702069f16341f570"]
+# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ https://github.com/uniuyuni/nagi_denoise/archive/4f958276ca2c43ba95f87b4b702069f16341f570.zip"]
 # ///
 """Speed/skip experiments, NOT wired into the app. Usage: uv run testy.py OUT_DIR PHOTO [PHOTO ...]
 1) ISO from EXIF + measured noise per photo  2) Nagi fp32 vs fp16  3) tile sizes. Writes OUT_DIR/log.txt."""

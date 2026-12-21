@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ git+https://github.com/uniuyuni/nagi_denoise@4f958276ca2c43ba95f87b4b702069f16341f570"]
+# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ https://github.com/uniuyuni/nagi_denoise/archive/4f958276ca2c43ba95f87b4b702069f16341f570.zip"]
 # ///
 """AI denoise: JPG, PNG, WebP, HEIC, AVIF keep their format, TIFF -> 16-bit TIFF, RAW (ARW, NEF, CR3, RAF, DNG...) -> 16-bit TIFF.
 Usage: uv run denoise.py IN [IN ...] -o OUT_DIR [--preset fast|balanced|best] [--mix 1.0]

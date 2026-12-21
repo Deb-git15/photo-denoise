@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ git+https://github.com/uniuyuni/nagi_denoise@4f958276ca2c43ba95f87b4b702069f16341f570"]
+# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ https://github.com/uniuyuni/nagi_denoise/archive/4f958276ca2c43ba95f87b4b702069f16341f570.zip"]
 # ///
 """Every photo through every model (full strength), timed. Usage: uv run compare.py OUT_DIR PHOTO [PHOTO ...]
 Writes OUT_DIR/<model>/<photo>_dn.jpg and OUT_DIR/log.txt."""

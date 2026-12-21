@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ git+https://github.com/uniuyuni/nagi_denoise@4f958276ca2c43ba95f87b4b702069f16341f570"]
+# dependencies = ["torch", "spandrel", "rawpy", "pillow", "pillow-heif", "numpy", "tifffile", "nagi-denoise @ https://github.com/uniuyuni/nagi_denoise/archive/4f958276ca2c43ba95f87b4b702069f16341f570.zip"]
 # ///
 """One model x one tile size, timed on 24 MP; run each in a fresh process (VRAM fragmentation skews big tiles).
 Usage: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True uv run dlazdice.py MODEL TILE PHOTO REF_DIR [fp32] [tta]

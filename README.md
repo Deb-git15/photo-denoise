@@ -1,4 +1,4 @@
-# Denoise
+# AI Photo Denoise
 
 **English** · [Čeština](README.cs.md)
 
@@ -135,7 +135,7 @@ cd photo-denoise
 ./install.sh
 ```
 
-`install.sh` puts `Denoise.app` into `~/Applications`. It opens the app in your browser; a small window with *Stop* quits it. The GPU is used through Metal (MPS), without `torch.compile`, so it is slower than on NVIDIA.
+`install.sh` puts `AI Photo Denoise.app` into `~/Applications`. It opens the app in your browser; a small window with *Stop* quits it. The GPU is used through Metal (MPS), without `torch.compile`, so it is slower than on NVIDIA.
 
 ### Windows (experimental, not tested yet)
 
@@ -148,9 +148,9 @@ cd photo-denoise
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-`install.ps1` downloads the model and puts a Denoise shortcut on the desktop. The shortcut runs `Denoise.bat`, which opens the app in your browser; closing its console window stops the app. On Windows torch comes from the PyTorch CUDA index and `torch.compile` uses [triton-windows](https://github.com/woct0rdho/triton-windows). If compiling fails, the app keeps working without it, about 40 % slower.
+`install.ps1` downloads the model and puts an AI Photo Denoise shortcut on the desktop. The shortcut runs `AI Photo Denoise.bat`, which opens the app in your browser; closing its console window stops the app. On Windows torch comes from the PyTorch CUDA index and `torch.compile` uses [triton-windows](https://github.com/woct0rdho/triton-windows). If compiling fails, the app keeps working without it, about 40 % slower.
 
-For the command line on Windows, use the same options as `Denoise.bat`, otherwise uv installs the CPU-only torch:
+For the command line on Windows, use the same options as `AI Photo Denoise.bat`, otherwise uv installs the CPU-only torch:
 
 ```powershell
 uv run --python 3.12 --index https://download.pytorch.org/whl/cu132 --with "triton-windows>=3.9,<3.10" denoise.py C:\Photos\evening -o C:\Photos\evening-dn
@@ -158,7 +158,7 @@ uv run --python 3.12 --index https://download.pytorch.org/whl/cu132 --with "trit
 
 ## Running
 
-- **From the menu / desktop**: the Denoise icon.
+- **From the menu / desktop**: the AI Photo Denoise icon.
 - **In a browser**: `uv run gui.py` (opens http://127.0.0.1:8765; if another program holds that port, the next free one up to 8774, or set `DENOISE_PORT`).
 - **From the command line**, without a window:
 
@@ -256,8 +256,8 @@ Everything the app offers is set in one file, [`models.json`](models.json); no c
 | `index.html` | The whole user interface including translations, no dependencies. |
 | `models.json` | Models, blends and modes with their texts in 5 languages. |
 | `window.py`, `denoise-app.sh` | Native window (Linux) and launcher (Linux, macOS). |
-| `install.sh` | Model download, menu entry (Linux) or `Denoise.app` (macOS). |
-| `install.ps1`, `Denoise.bat` | The same for Windows. |
+| `install.sh` | Model download, menu entry (Linux) or `AI Photo Denoise.app` (macOS). |
+| `install.ps1`, `AI Photo Denoise.bat` | The same for Windows. |
 | `test_denoise.py` | Self-test without a GPU: `uv run test_denoise.py`. |
 | `tools/` | Measurements (speed by strength, model comparison, tiles, noise; output in Czech) and `screenshots.py`, which renders the images in `docs/`. |
 

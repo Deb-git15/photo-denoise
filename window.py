@@ -35,7 +35,7 @@ def pick_folders(view, req):
 def on_activate(app):
     if app.get_active_window():  # launched again while open: just raise the window
         return app.get_active_window().present()
-    win = Gtk.ApplicationWindow(application=app, title="Denoise", default_width=1280, default_height=860)
+    win = Gtk.ApplicationWindow(application=app, title="AI Photo Denoise", default_width=1280, default_height=860)
     view = WebKit.WebView()
     view.connect("run-file-chooser", pick_folders)
     view.load_uri(sys.argv[1])

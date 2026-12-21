@@ -14,8 +14,8 @@ if (-not (Test-Path $M)) {
 }
 
 $Desk = [Environment]::GetFolderPath("Desktop")
-$Lnk = (New-Object -ComObject WScript.Shell).CreateShortcut("$Desk\Denoise.lnk")
-$Lnk.TargetPath = "$Dir\Denoise.bat"
+$Lnk = (New-Object -ComObject WScript.Shell).CreateShortcut("$Desk\AI Photo Denoise.lnk")
+$Lnk.TargetPath = "$Dir\AI Photo Denoise.bat"
 $Lnk.WorkingDirectory = $Dir
 $Lnk.Description = "AI photo denoising"
 $Lnk.Save()
@@ -24,4 +24,4 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue) -and -not (Test-Path "$e
     Write-Host "Warning: uv is missing. Install it with:"
     Write-Host '  powershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"'
 }
-Write-Host "Done. Start Denoise from the shortcut on your desktop."
+Write-Host "Done. Start AI Photo Denoise from the shortcut on your desktop."

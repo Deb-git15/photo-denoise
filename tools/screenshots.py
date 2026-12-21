@@ -48,7 +48,7 @@ def run(view, i=0):
                                         -1, args, None, None, None, done)
 
 def activate(app):
-    win = Gtk.ApplicationWindow(application=app, title="Denoise", default_width=1440, default_height=900)
+    win = Gtk.ApplicationWindow(application=app, title="AI Photo Denoise", default_width=1440, default_height=900)
     view = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
     view.connect("load-changed", lambda v, e: e == WebKit.LoadEvent.FINISHED and GLib.timeout_add(800, lambda: run(v) and False))
     view.load_uri(URL); win.set_child(view); win.present()

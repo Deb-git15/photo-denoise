@@ -1,4 +1,4 @@
-# Denoise
+# AI Photo Denoise
 
 Lokální AI odšumění fotek pro Linux, Windows a macOS (Apple Silicon), na vlastní grafice. Přetáhneš fotky nebo celé složky, appka je projede modelem a uloží do nové složky se stejnou strukturou. Nic se neposílá na internet.
 
@@ -135,7 +135,7 @@ cd photo-denoise
 ./install.sh
 ```
 
-`install.sh` dá `Denoise.app` do `~/Applications`. Appka se otevře v prohlížeči; malé okno s tlačítkem *Stop* ji vypne. Grafika se používá přes Metal (MPS), bez `torch.compile`, takže je to pomalejší než na NVIDIA.
+`install.sh` dá `AI Photo Denoise.app` do `~/Applications`. Appka se otevře v prohlížeči; malé okno s tlačítkem *Stop* ji vypne. Grafika se používá přes Metal (MPS), bez `torch.compile`, takže je to pomalejší než na NVIDIA.
 
 ### Windows (zkušebně, zatím nevyzkoušené)
 
@@ -148,9 +148,9 @@ cd photo-denoise
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-`install.ps1` stáhne model a dá na plochu zástupce Denoise. Ten spustí `Denoise.bat`, který otevře appku v prohlížeči; zavřením jeho okna konzole appku vypneš. Na Windows se torch bere z indexu PyTorch s CUDA a `torch.compile` používá [triton-windows](https://github.com/woct0rdho/triton-windows). Když kompilace selže, appka jede dál bez ní, asi o 40 % pomaleji.
+`install.ps1` stáhne model a dá na plochu zástupce AI Photo Denoise. Ten spustí `AI Photo Denoise.bat`, který otevře appku v prohlížeči; zavřením jeho okna konzole appku vypneš. Na Windows se torch bere z indexu PyTorch s CUDA a `torch.compile` používá [triton-windows](https://github.com/woct0rdho/triton-windows). Když kompilace selže, appka jede dál bez ní, asi o 40 % pomaleji.
 
-Pro příkazovou řádku na Windows použij stejné volby jako `Denoise.bat`, jinak uv nainstaluje torch jen pro procesor:
+Pro příkazovou řádku na Windows použij stejné volby jako `AI Photo Denoise.bat`, jinak uv nainstaluje torch jen pro procesor:
 
 ```powershell
 uv run --python 3.12 --index https://download.pytorch.org/whl/cu132 --with "triton-windows>=3.9,<3.10" denoise.py C:\Fotky\vecer -o C:\Fotky\vecer-dn
@@ -158,7 +158,7 @@ uv run --python 3.12 --index https://download.pytorch.org/whl/cu132 --with "trit
 
 ## Spuštění
 
-- **Z nabídky / plochy**: ikona Denoise.
+- **Z nabídky / plochy**: ikona AI Photo Denoise.
 - **V prohlížeči**: `uv run gui.py` (otevře http://127.0.0.1:8765; když ten port drží jiný program, další volný až po 8774, nebo nastav `DENOISE_PORT`).
 - **Z příkazové řádky**, bez okna:
 
@@ -256,8 +256,8 @@ Všechno, co appka nabízí, je v jednom souboru [`models.json`](models.json); k
 | `index.html` | Celé uživatelské rozhraní včetně překladů, bez závislostí. |
 | `models.json` | Modely, směsi a režimy s texty v 5 jazycích. |
 | `window.py`, `denoise-app.sh` | Nativní okno (Linux) a spouštěč (Linux, macOS). |
-| `install.sh` | Stažení modelu, položka v nabídce (Linux) nebo `Denoise.app` (macOS). |
-| `install.ps1`, `Denoise.bat` | Totéž pro Windows. |
+| `install.sh` | Stažení modelu, položka v nabídce (Linux) nebo `AI Photo Denoise.app` (macOS). |
+| `install.ps1`, `AI Photo Denoise.bat` | Totéž pro Windows. |
 | `test_denoise.py` | Samotest bez GPU: `uv run test_denoise.py`. |
 | `tools/` | Měření (rychlost podle síly, porovnání modelů, dlaždice, šum) a `screenshots.py`, který nafotí obrázky do `docs/`. |
 

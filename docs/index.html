@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Denoise: remove photo noise on your own GPU</title>
+<title>AI Photo Denoise: remove photo noise on your own GPU</title>
 <meta name="description" content="Free, local AI photo denoiser for Linux, Windows and macOS. JPG, HEIC, RAW and more. Your photos never leave your computer.">
-<meta property="og:title" content="Denoise: remove photo noise on your own GPU">
+<meta property="og:title" content="AI Photo Denoise: remove photo noise on your own GPU">
 <meta property="og:description" content="Free and local. Drop in a folder of high-ISO photos, get clean copies back. Nothing is uploaded.">
 <meta property="og:image" content="screenshot-main.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23131110'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23e3a03c' stroke-width='3'/></svg>">
@@ -154,7 +154,7 @@ footer a{color:var(--body)}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#"><i></i>Denoise</a>
+  <a class="logo" href="#"><i></i>AI Photo Denoise</a>
   <nav><a class="hide" href="#features">Features</a><a class="hide" href="#numbers">Speed and quality</a><a href="#install">Install</a><a class="gh repo" href="https://github.com/Deb-git15/photo-denoise">GitHub</a></nav>
 </div></header>
 
@@ -318,8 +318,8 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 // install commands
 const C={
   linux:['Terminal',`<span class="c"># 1  uv</span>\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n<span class="c"># 2  Denoise</span>\ngit clone ${REPO}.git\ncd photo-denoise\n./install.sh`,'Denoise appears in your application menu and on the desktop, in its own window.'],
-  mac:['Terminal',`<span class="c"># 1  uv</span>\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n<span class="c"># 2  Denoise</span>\ngit clone ${REPO}.git\ncd photo-denoise\n./install.sh`,'Denoise.app lands in ~/Applications and opens in your browser. A small window with Stop quits it.'],
-  win:['PowerShell',`<span class="c"># 1  uv  (and Git from git-scm.com)</span>\npowershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"\n<span class="c"># 2  Denoise</span>\ngit clone ${REPO}.git\ncd photo-denoise\npowershell -ExecutionPolicy Bypass -File install.ps1`,'A Denoise shortcut lands on the desktop. It opens the app in your browser; closing its console window stops it.']};
+  mac:['Terminal',`<span class="c"># 1  uv</span>\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n<span class="c"># 2  Denoise</span>\ngit clone ${REPO}.git\ncd photo-denoise\n./install.sh`,'AI Photo Denoise.app lands in ~/Applications and opens in your browser. A small window with Stop quits it.'],
+  win:['PowerShell',`<span class="c"># 1  uv  (and Git from git-scm.com)</span>\npowershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"\n<span class="c"># 2  Denoise</span>\ngit clone ${REPO}.git\ncd photo-denoise\npowershell -ExecutionPolicy Bypass -File install.ps1`,'An AI Photo Denoise shortcut lands on the desktop. It opens the app in your browser; closing its console window stops it.']};
 const tabs=document.querySelectorAll('.os button');
 function show(os){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.os===os));
   const [sh,cmd,open]=C[os]; document.getElementById('shell').textContent=sh; document.getElementById('cmd').innerHTML=cmd; document.getElementById('open').textContent=open}

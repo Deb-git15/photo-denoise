@@ -15,7 +15,7 @@ chmod +x "$DIR/denoise-app.sh"
 
 if [ "$(uname -s)" = Darwin ]; then
   # a minimal app bundle that runs the launcher; made here, so macOS doesn't quarantine it
-  APP="$HOME/Applications/Denoise.app"
+  APP="$HOME/Applications/AI Photo Denoise.app"
   mkdir -p "$APP/Contents/MacOS"
   printf '#!/bin/bash\nexec %q\n' "$DIR/denoise-app.sh" > "$APP/Contents/MacOS/Denoise"  # %q: any characters in the path
   chmod +x "$APP/Contents/MacOS/Denoise"
@@ -23,7 +23,7 @@ if [ "$(uname -s)" = Darwin ]; then
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>Denoise</string>
+  <key>CFBundleName</key><string>AI Photo Denoise</string>
   <key>CFBundleIdentifier</key><string>local.denoise.Denoise</string>
   <key>CFBundleExecutable</key><string>Denoise</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -32,7 +32,7 @@ if [ "$(uname -s)" = Darwin ]; then
 </dict></plist>
 EOF
   [ "$(uname -m)" = arm64 ] || echo "Warning: this Mac has an Intel CPU. Denoise needs Apple Silicon (M1 or newer) for its GPU."
-  echo "Done. Denoise is in $APP (open it from Finder or Launchpad)."
+  echo "Done. AI Photo Denoise is in $APP (open it from Finder or Launchpad)."
 else
   APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
   ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
@@ -41,7 +41,7 @@ else
   cat > "$APPS/local.denoise.Denoise.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Denoise
+Name=AI Photo Denoise
 Comment=AI photo denoising
 Comment[cs]=AI odšumění fotek
 Comment[fr]=Débruitage de photos par IA
@@ -56,12 +56,13 @@ StartupNotify=true
 EOF
   DESK="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
   if [ -d "$DESK" ]; then
-    cp "$APPS/local.denoise.Denoise.desktop" "$DESK/Denoise.desktop"
-    chmod +x "$DESK/Denoise.desktop"
-    gio set "$DESK/Denoise.desktop" metadata::trusted true 2>/dev/null || true
+    rm -f "$DESK/Denoise.desktop"  # the icon under the old name
+    cp "$APPS/local.denoise.Denoise.desktop" "$DESK/AI Photo Denoise.desktop"
+    chmod +x "$DESK/AI Photo Denoise.desktop"
+    gio set "$DESK/AI Photo Denoise.desktop" metadata::trusted true 2>/dev/null || true
   fi
   command -v nvidia-smi >/dev/null || echo "Note: nvidia-smi not found. Denoise needs an NVIDIA GPU (RTX 20 series or newer, driver 580+); without it it runs on the CPU, very slowly."
-  echo "Done. Denoise is in your application menu."
+  echo "Done. AI Photo Denoise is in your application menu."
 fi
-command -v uv >/dev/null || [ -x "$HOME/.local/bin/uv" ] || [ -x /opt/homebrew/bin/uv ] \
+[ -x "$DIR/uv" ] || command -v uv >/dev/null || [ -x "$HOME/.local/bin/uv" ] || [ -x /opt/homebrew/bin/uv ] \
   || echo "Warning: uv is missing. Install it with: curl -LsSf https://astral.sh/uv/install.sh | sh"
