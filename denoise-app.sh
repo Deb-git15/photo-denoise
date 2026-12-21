@@ -32,7 +32,7 @@ if [ -z "$URL" ]; then
   # first start may install packages: wait as long as the server process is alive, and say so after a while
   BUSY= n=0
   until ours $PORT; do
-    kill -0 "$SRV" 2>/dev/null || { [ -n "$BUSY" ] && kill "$BUSY" 2>/dev/null; fail "The app server did not start. Check your internet connection and free disk space (about 10 GB for the first start)."; }
+    kill -0 "$SRV" 2>/dev/null || { [ -n "$BUSY" ] && kill "$BUSY" 2>/dev/null; fail "The app server did not start. Check your internet connection and free disk space (about 15 GB for the first start)."; }
     n=$((n+1))
     if [ $n = 15 ]; then
       MSG="First start: downloading the AI libraries for your graphics card (several GB).\nThis happens once and can take a few minutes. The app opens by itself."

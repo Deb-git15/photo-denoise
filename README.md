@@ -105,6 +105,18 @@ How much of the noise is gone compared with the noisy photo; in brackets PSNR in
 
 At least 4 GB of GPU memory. Without a usable GPU the app still runs on the CPU, but takes minutes per photo; it says so in the settings.
 
+### Download
+
+| | File | How to start |
+|---|---|---|
+| **Linux** | [AppImage](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-linux-x86_64.AppImage) | Make it executable (`chmod +x`), double-click. It copies itself to `~/.local/share/ai-photo-denoise` and adds a menu entry. |
+| **Windows** | [ZIP](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-windows-x64.zip) | Extract the whole folder, double-click *AI Photo Denoise*. SmartScreen may warn: More info, Run anyway. |
+| **macOS** | [ZIP](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-macos-arm64.zip) | Extract, open. The app is not signed: allow it once in System Settings, Privacy & Security. |
+
+SCUNet and uv are inside. The first start downloads Python and the GPU libraries once: a few minutes, several GB, about 15 GB of free disk space. The Nagi weights are not included because of their licence, so you get *Fast* and *Best quality*; see [Nagi](#nagi-denoise-optional) for *Balanced*. Checksums are in `SHA256SUMS.txt` in the release. `tools/release.py` builds these files.
+
+The steps below install from the source instead.
+
 ### Linux
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (it downloads Python and the libraries itself; the first run takes a few minutes) and, for the native window, GTK4 + WebKitGTK 6 and PyGObject. Without them the app opens in your browser.

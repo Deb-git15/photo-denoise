@@ -12,3 +12,6 @@ testy/
 
 __pycache__/
 *.part
+
+# built downloads (tools/release.py)
+dist/

@@ -113,7 +113,12 @@ tr.best .bar i{background:var(--amber)}
 .note{margin-top:16px;font-size:14px;color:var(--mute);max-width:70ch}
 
 /* install */
-.os{margin-top:48px;display:flex;gap:6px;border:1px solid var(--line2);border-radius:12px;padding:4px;width:max-content}
+.dl{margin:48px 0 56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dl a{display:block;text-decoration:none;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:22px;transition:border-color .2s,transform .3s var(--ease)}
+.dl a:hover,.dl a:focus-visible{border-color:var(--amber)}.dl a:active{transform:scale(.98)}
+.dl b{display:block;font-weight:600;font-size:18px;color:var(--paper)}.dl span{font:12px var(--mono);color:var(--amber)}
+.dl p{margin-top:12px;font-size:14px;color:var(--body)}
+.os{margin-top:20px;display:flex;gap:6px;border:1px solid var(--line2);border-radius:12px;padding:4px;width:max-content}
 .os button{font:500 14px var(--sans);color:var(--mute);background:none;border:0;border-radius:9px;padding:8px 16px;cursor:pointer;transition:background-color .2s,color .2s}
 .os button[aria-selected=true]{background:var(--card);color:var(--paper)}
 .term{margin-top:16px;border:1px solid var(--line2);border-radius:14px;background:#0b0a09;overflow:hidden}
@@ -145,7 +150,7 @@ footer a{color:var(--body)}
   .hero{padding-top:56px}
   .htop{grid-template-columns:1fr;gap:40px}
   .row{grid-template-columns:1fr;gap:10px}
-  .shots,.tables,.steps,.req{grid-template-columns:1fr}
+  .shots,.tables,.steps,.req,.dl{grid-template-columns:1fr}
   section{padding-top:88px}
   .rebate span:nth-child(n+3){display:none}
   .tag{font-size:10px;bottom:8px;padding:4px 7px}.tag.l{left:8px}.tag.r{right:8px}
@@ -165,9 +170,9 @@ footer a{color:var(--body)}
     <h1>Remove photo noise on <em>your own</em> GPU</h1>
     <p class="lead">Drop in a folder of high-ISO shots, JPG, HEIC or RAW. Denoise runs them through two AI models on your graphics card and saves clean copies. Nothing is uploaded, nothing is subscribed to.</p>
     <div class="cta">
-      <a class="btn main" href="#install">Install Denoise</a>
+      <a class="btn main" href="#install">Download for free</a>
       <a class="btn ghost repo" href="https://github.com/Deb-git15/photo-denoise">Read the code</a>
-      <span class="fine">one copy-paste · about 5 minutes</span>
+      <span class="fine">one file · about 80 MB</span>
     </div>
     </div>
     <div class="spec">
@@ -257,8 +262,15 @@ footer a{color:var(--body)}
 
   <section id="install">
     <p class="no">03 · Install</p>
-    <h2>One copy-paste, then it lives in your app menu</h2>
-    <p class="intro">The installer fetches Python, the libraries and the model by itself. You don't need to know any of them.</p>
+    <h2>Download, open, drop your photos in</h2>
+    <p class="intro">On its first start the app downloads the AI libraries for your graphics card by itself, once. That takes a few minutes, several GB and about 15 GB of free disk space.</p>
+
+    <div class="dl">
+      <a href="https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-linux-x86_64.AppImage"><b>Linux</b><span>AppImage · 83 MB</span><p>Allow it to run (Properties, Executable), then double-click. It adds itself to your app menu.</p></a>
+      <a href="https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-windows-x64.zip"><b>Windows 10/11</b><span>ZIP · 83 MB</span><p>Extract the whole folder, then double-click <em>AI Photo Denoise</em>. If Windows warns about an unknown publisher: More info, Run anyway.</p></a>
+      <a href="https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-macos-arm64.zip"><b>macOS, Apple Silicon</b><span>ZIP · 82 MB</span><p>Extract and open. The app is not signed, so allow it once in System Settings, Privacy &amp; Security.</p></a>
+    </div>
+    <p class="intro">Or from the terminal:</p>
 
     <div class="os" role="tablist">
       <button role="tab" aria-selected="true" data-os="linux">Linux</button>
@@ -284,7 +296,7 @@ footer a{color:var(--body)}
   <div class="close rv">
     <p class="no">Your photos, your GPU</p>
     <h2>Rescue the shots you took in the dark</h2>
-    <div class="cta"><a class="btn main" href="#install">Install Denoise</a><a class="btn ghost repo" href="https://github.com/Deb-git15/photo-denoise">Read the code</a></div>
+    <div class="cta"><a class="btn main" href="#install">Download for free</a><a class="btn ghost repo" href="https://github.com/Deb-git15/photo-denoise">Read the code</a></div>
   </div>
 
   <footer>

@@ -1,0 +1,9 @@
+AI Photo Denoise is under the MIT licence (LICENSE). This package also contains:
+
+- SCUNet weights, models/scunet_color_real_psnr.pth, unmodified
+  https://github.com/cszn/SCUNet (Apache License 2.0), file from https://github.com/cszn/KAIR/releases (MIT)
+  Copyright Kai Zhang and the SCUNet authors. Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+- uv, https://github.com/astral-sh/uv (MIT or Apache License 2.0), Copyright Astral Software Inc., unmodified
+
+Python and the libraries (PyTorch and others) are downloaded from their official sources on the first start.
+The Nagi weights (CC BY-NC 4.0) are not included.

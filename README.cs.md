@@ -105,6 +105,18 @@ Kolik šumu ubylo oproti zašuměné fotce; v závorce PSNR v dB (víc = blíž 
 
 Aspoň 4 GB paměti grafiky. Bez použitelné grafiky appka pojede na procesoru, ale minuty na fotku; v nastavení to napíše.
 
+### Stažení
+
+| | Soubor | Jak spustit |
+|---|---|---|
+| **Linux** | [AppImage](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-linux-x86_64.AppImage) | Povol spouštění (`chmod +x`) a dvakrát klikni. Zkopíruje se do `~/.local/share/ai-photo-denoise` a přidá se do nabídky. |
+| **Windows** | [ZIP](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-windows-x64.zip) | Rozbal celou složku a dvakrát klikni na *AI Photo Denoise*. SmartScreen může varovat: Další informace, Přesto spustit. |
+| **macOS** | [ZIP](https://github.com/Deb-git15/photo-denoise/releases/latest/download/AI-Photo-Denoise-macos-arm64.zip) | Rozbal a otevři. Appka není podepsaná: jednou ji povol v Nastavení systému, Soukromí a zabezpečení. |
+
+SCUNet a uv jsou uvnitř. Při prvním spuštění se jednou stáhne Python a knihovny pro grafiku: pár minut, několik GB, asi 15 GB volného místa. Váhy Nagi v balíčku kvůli licenci nejsou, takže máš režimy *Rychlý* a *Nejvyšší kvalita*; pro *Vyvážený* viz [Nagi](#nagi-denoise-volitelně). Kontrolní součty jsou v `SHA256SUMS.txt` u vydání. Soubory sestavuje `tools/release.py`.
+
+Postup níže je instalace ze zdrojového kódu.
+
 ### Linux
 
 Potřebuješ [uv](https://docs.astral.sh/uv/getting-started/installation/) (stáhne Python a knihovny sám, poprvé to trvá pár minut) a pro nativní okno GTK4 + WebKitGTK 6 a PyGObject. Bez nich se appka otevře v prohlížeči.
